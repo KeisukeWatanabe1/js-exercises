@@ -1,4 +1,5 @@
 import { C } from "./index.js"; // ts でも可
+import { test, expect } from "vitest";
 
 test("class puzzle", () => {
   expect(C.method()).toBe(1);
