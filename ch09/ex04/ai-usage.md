@@ -1,0 +1,3 @@
+コードレビューをお願いして以下の指摘をもらった
+
+- MagicWarriorPrototype は、constructor を MagicWarriorPrototype に設定しなおしているので、それを確かめるテストを追加した方がいいとアドバイスをもらった

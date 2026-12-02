@@ -23,6 +23,11 @@ describe("MagicWarriorPrototype", () => {
     const mw = new MagicWarriorPrototype();
     expect(mw instanceof WarriorPrototype).toBe(true);
   });
+
+  it("MagicWarriorPrototype のコンストラクタは、MagicWarriorPrototype である", () => {
+    const mw = new MagicWarriorPrototype();
+    expect(mw.constructor).toBe(MagicWarriorPrototype);
+  });
 });
 
 describe("WarriorClass", () => {
