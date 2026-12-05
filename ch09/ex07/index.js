@@ -35,8 +35,9 @@ export class LinkedList {
 
 export class InstrumentedLinkedList {
   #pushCount = 0;
+  #linkedList;
   constructor() {
-    this.linkedList = new LinkedList();
+    this.#linkedList = new LinkedList();
   }
 
   get pushCount() {
@@ -44,17 +45,17 @@ export class InstrumentedLinkedList {
   }
 
   push(item) {
-    this.linkedList.push(item);
+    this.#linkedList.push(item);
     this.#pushCount++;
   }
 
   pushAll(...items) {
-    this.linkedList.pushAll(...items);
+    this.#linkedList.pushAll(...items);
     this.#pushCount += items.length;
   }
 
   toString() {
-    return this.linkedList.toString();
+    return this.#linkedList.toString();
   }
 }
 
