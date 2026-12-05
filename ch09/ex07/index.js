@@ -33,26 +33,62 @@ export class LinkedList {
   }
 }
 
-/**
- * 要素のpush回数を記録するLinkedList
- */
-export class InstrumentedLinkedList extends LinkedList {
+export class InstrumentedLinkedList {
   #pushCount = 0;
+  constructor() {
+    this.linkedList = new LinkedList();
+  }
 
-  /**
-   * 要素のpush操作が行われた回数
-   */
   get pushCount() {
     return this.#pushCount;
   }
 
   push(item) {
-    super.push(item);
+    this.linkedList.push(item);
     this.#pushCount++;
   }
 
   pushAll(...items) {
-    super.pushAll(...items);
+    this.linkedList.pushAll(...items);
     this.#pushCount += items.length;
   }
+
+  toString() {
+    return this.linkedList.toString();
+  }
 }
+
+/**
+ * 要素のpush回数を記録するLinkedList
+ *
+ * pushAllのテストで失敗する理由：
+ *
+ * list.pushAll("A", "B") を呼んだ時の流れ ↓
+ * 1. InstrumentedLinkedList.pushAll から super.pushAll("A", "B") を呼ぶ
+ * 2. LinkedList.pushAll で this.push(item) が2回呼ばれれる
+ * 3. 2.の this はInstrumentedLinkedList を指す。2.で呼ばれる push は InstrumentedLinkedList.push となる
+ * 4. 2.によって、pushCount が2になる
+ * 5. 1.の続きで、pushCount がさらに2足されて4になる
+ *
+ *
+ */
+// export class InstrumentedLinkedList extends LinkedList {
+//   #pushCount = 0;
+
+//   /**
+//    * 要素のpush操作が行われた回数
+//    */
+//   get pushCount() {
+//     return this.#pushCount;
+//   }
+
+//   push(item) {
+//     super.push(item);
+//     this.#pushCount++;
+//   }
+
+//   pushAll(...items) {
+//     super.pushAll(...items);
+//     this.#pushCount += items.length;
+//   }
+// }
