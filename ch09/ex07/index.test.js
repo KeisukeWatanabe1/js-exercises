@@ -1,4 +1,5 @@
 import { InstrumentedLinkedList } from "./index.js";
+import { describe, it, expect } from "vitest";
 
 describe("InstrumentedLinkedList", () => {
   it("#push", () => {
