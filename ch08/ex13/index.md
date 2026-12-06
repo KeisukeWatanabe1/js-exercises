@@ -17,13 +17,23 @@ function f(input) {
 
 1つ目は、例えば、f("Watanabe") と呼び出すと、関数 f 内でテンプレートリテラルが展開されたとき、以下のようになり、`Watanabe` は変数名となる。しかし、`Watanabe` という変数は定義されていないため、ReferenceError となってしまう。
 
-```
-return "Hello, " + Watanabe
+```javascript
+return "Hello, " + Watanabe;
 ```
 
 2つ目は、f の引数に、何らかの処理を文字列として渡すと、関数内でその処理が実行できてしまうことである。
+
 例えば、以下のように無限ループを走らせる、関数を実行する文字列を記載すると、無限ループが起きてしまう。
 
-```
+```javascript
 f("function() {while (true) {1 + 1} } ()");
 ```
+
+また、秘密情報を取得して表示するような処理ができてしまう。
+例えば、以下は Node.js の環境変数を表示することができてしまう
+
+```javascript
+f("function() {console.log(process.env)} ()");
+```
+
+以上のように意図しないエラーが起きたり、負荷をかけたり、秘密情報を取得してしまうような処理が実行できてしまう。

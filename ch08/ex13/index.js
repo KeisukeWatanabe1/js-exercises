@@ -3,9 +3,19 @@ function f(input) {
   console.log(f());
 }
 
-f("Watanabe");
+f("function() {console.log(process.env)} ()");
 // 出力：
-// ReferenceError: Watanabe is not defined
+// 環境変数の一覧が表示される
+// Hello, undefined
+// ※ undefined となるのは上記の関数が返り値を返さないため
+
+try {
+  f("Watanabe");
+} catch (err) {
+  console.log(err);
+  // 出力：
+  // ReferenceError: Watanabe is not defined
+}
 
 // 無限ループとなる
 f("function() {while (true) {1 + 1} } ()");
