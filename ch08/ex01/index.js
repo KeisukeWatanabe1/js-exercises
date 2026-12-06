@@ -19,7 +19,15 @@ export const arrow1 = (n, c) => {
 export const arrow2 = x => x * x;
 
 // 引数なしで、現在時刻のプロパティ now を含むオブジェクトを返す
-export const arrow3 = () => {
-  const obj = { now: Date.now() };
-  return obj;
-};
+// 引数が0個の時は()を省略できない
+// 関数本体が return 文のみの場合は {} は不要
+// arrow3 = () => { now: Date.now() } と書くと
+// {} はブロックとして、now: Date.now() はラベル付き文として解釈される
+// そこで、() で囲むと () 内は式が期待されるので、{} はブロックではなくオブジェクトリテラルと解釈される
+export const arrow3 = () => ({ now: Date.now() });
+
+// 修正前:
+// export const arrow3 = () => {
+//   const obj = { now: Date.now() };
+//   return obj;
+// };
