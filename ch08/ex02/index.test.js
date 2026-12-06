@@ -23,9 +23,12 @@ const testPattern = [
   [0, 0, 1],
 ];
 describe("powRecursive 関数", () => {
-  it.each(testPattern)("powLoop(%i, %i) -> %i", (base, exponent, expected) => {
-    expect(powRecursive(base, exponent)).toBe(expected);
-  });
+  it.each(testPattern)(
+    "powRecursive(%i, %i) -> %i",
+    (base, exponent, expected) => {
+      expect(powRecursive(base, exponent)).toBe(expected);
+    },
+  );
 });
 describe("powLoop 関数", () => {
   it.each(testPattern)("powLoop(%i, %i) -> %i", (base, exponent, expected) => {

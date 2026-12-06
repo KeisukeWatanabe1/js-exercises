@@ -1,0 +1,3 @@
+- ch08 全体のレビューを依頼したところ、powRecursive は偶数のときに `powRecursive(base, exponent / 2)` を 2 回呼んでいるため、計算量が O(log n) ではなく O(n) になっていると指摘を受けた。呼び出し回数は n=1024 で 3071 回だった。
+- 自分で `const result = powRecursive(base, exponent / 2); return result * result;` に直した。修正後の呼び出し回数は n=1024 で 12 回になったことを確認してもらった。
+- 答えの値だけを確かめるテストでは計算量の誤りに気付けない、ということも教えてもらった。

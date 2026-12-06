@@ -3,7 +3,10 @@ export function powRecursive(base, exponent) {
     return 1;
   }
   if (exponent % 2 === 0) {
-    return powRecursive(base, exponent / 2) * powRecursive(base, exponent / 2);
+    // 当初は以下のように同じ再帰を2回呼んでいたのでO(n)になっていた
+    // return powRecursive(base, exponent / 2) * powRecursive(base, exponent / 2);
+    const result = powRecursive(base, exponent / 2);
+    return result * result;
   } else {
     return base * powRecursive(base, exponent - 1);
   }
