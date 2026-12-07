@@ -46,12 +46,26 @@ describe("TypedMap クラス", () => {
   });
 
   it("TypedMap は Map を継承していない", () => {
-    const m = new TypedMap();
     expect(new TypedMap()).not.toBeInstanceOf(Map);
   });
 
   it("set は自分自身を返す", () => {
     const m = new TypedMap("string", "number");
     expect(m.set("a", 1)).toBe(m);
+  });
+
+  it("forEach のコールバックは、(値、キー、TypedMap 自身) を受け取る", () => {
+    const m = new TypedMap("string", "number", [
+      ["a", 1],
+      ["b", 2],
+    ]);
+    const calls = [];
+    m.forEach((value, key, map) => {
+      calls.push([value, key, map]);
+    });
+    expect(calls).toEqual([
+      [1, "a", m],
+      [2, "b", m],
+    ]);
   });
 });

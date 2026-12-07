@@ -30,4 +30,42 @@ export class TypedMap {
   get(key) {
     return this.#map.get(key);
   }
+
+  clear() {
+    return this.#map.clear();
+  }
+
+  delete(key) {
+    return this.#map.delete(key);
+  }
+
+  entries() {
+    return this.#map.entries();
+  }
+
+  forEach(callbackFn, thisArg) {
+    this.#map.forEach((value, key) => {
+      callbackFn.call(thisArg, value, key, this);
+    });
+  }
+
+  has(key) {
+    return this.#map.has(key);
+  }
+
+  keys() {
+    return this.#map.keys();
+  }
+
+  values() {
+    return this.#map.values();
+  }
+
+  [Symbol.iterator]() {
+    return this.#map.entries();
+  }
+
+  get size() {
+    return this.#map.size;
+  }
 }
