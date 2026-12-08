@@ -96,8 +96,8 @@ service.processOrder(1000);
 
 ## 参考
 
-[単一責任の原則 (Single Responsibility Principle)](https://shuji-bonji.github.io/Notes-on-SOLID-Principle/single-responsibility-principle.html)
-[オープンクローズドの原則 (Open-Closed Principle)](https://shuji-bonji.github.io/Notes-on-SOLID-Principle/open-closed-principle.html)
-[リスコフの置換原則 (Liskov Substitution Principle)](https://shuji-bonji.github.io/Notes-on-SOLID-Principle/liskov-substitution-principle.html)
-[インターフェース分離の原則 (Interface Segregation Principle)](https://shuji-bonji.github.io/Notes-on-SOLID-Principle/interface-segregation-principle.html)
-[依存性逆転の原則 (Dependency Inversion Principle)](https://shuji-bonji.github.io/Notes-on-SOLID-Principle/dependency-inversion-principle.html)
+- [単一責任の原則 (Single Responsibility Principle)](https://shuji-bonji.github.io/Notes-on-SOLID-Principle/single-responsibility-principle.html)
+- [オープンクローズドの原則 (Open-Closed Principle)](https://shuji-bonji.github.io/Notes-on-SOLID-Principle/open-closed-principle.html)
+- [リスコフの置換原則 (Liskov Substitution Principle)](https://shuji-bonji.github.io/Notes-on-SOLID-Principle/liskov-substitution-principle.html)
+- [インターフェース分離の原則 (Interface Segregation Principle)](https://shuji-bonji.github.io/Notes-on-SOLID-Principle/interface-segregation-principle.html)
+- [依存性逆転の原則 (Dependency Inversion Principle)](https://shuji-bonji.github.io/Notes-on-SOLID-Principle/dependency-inversion-principle.html)
